@@ -1,0 +1,36 @@
+# Xcode
+build/
+DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+Package.resolved
+
+# CocoaPods (not used, kept for future)
+Pods/
+
+# Carthage (not used)
+Carthage/Build/
+
+# Local secrets
+Secrets.swift
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Misc
+*.swp
+*.bak
