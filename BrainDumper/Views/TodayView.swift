@@ -3,11 +3,11 @@ import SwiftData
 
 struct TodayView: View {
     @Query(
-        filter: #Predicate<BrainTask> { $0.completed == false },
-        sort: [
-            SortDescriptor(\BrainTask.priorityRaw),
-            SortDescriptor(\BrainTask.createdAt, order: .reverse)
-        ]
+        filter: #Predicate<BrainTask> { task in
+            task.completed == false
+        },
+        sort: \BrainTask.priorityRaw,
+        order: .forward
     )
     private var openTasks: [BrainTask]
 
