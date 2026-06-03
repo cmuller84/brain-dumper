@@ -9,6 +9,8 @@ struct CaptureView: View {
     @State private var lastReassurance: String?
     @State private var lastTaskCount: Int = 0
     @State private var isProcessing = false
+    @State private var errorMessage: String?
+    @State private var showError = false
 
     /// Called once a dump has been processed (so the parent tab view can
     /// nudge the user toward the Today tab if it wants to).
@@ -80,6 +82,12 @@ struct CaptureView: View {
                 }
             }
             .sheet(isPresented: $showSettings) { SettingsView() }
+            .alert("Couldn't process that dump", isPresented: $showError, presenting: errorMessage) { _ in
+                Button("Open Settings") { showSettings = true }
+                Button("OK", role: .cancel) { }
+            } message: { msg in
+                Text(msg)
+            }
         }
     }
 
@@ -157,10 +165,17 @@ struct CaptureView: View {
         await DumpProcessor.shared.process(dump, in: context)
         isProcessing = false
 
+        if dump.processingState == "failed" {
+            errorMessage = dump.summary ?? "Unknown error."
+            showError = true
+            return
+        }
+
         withAnimation {
-            lastReassurance = dump.reassurance ?? dump.summary
+            lastReassurance = dump.reassurance
             lastTaskCount = dump.tasks.count
         }
+        // Only nudge to the Today tab after a successful dump.
         onCaptured?()
     }
 }

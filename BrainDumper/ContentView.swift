@@ -9,7 +9,7 @@ struct ContentView: View {
                 .tabItem { Label("Today", systemImage: "sun.max.fill") }
                 .tag(0)
 
-            CaptureView(onCaptured: { selectedTab = 0 })
+            CaptureView()
                 .tabItem { Label("Capture", systemImage: "mic.circle.fill") }
                 .tag(1)
 
